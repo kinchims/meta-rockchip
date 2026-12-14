@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = " \
 
 inherit local-git
 
-SRCREV = "c79d520643433cd2d1643df465ed9efc1733d303"
+SRCREV = "0b4d8c86578cc43086107754e119ee0660de8766"
 SRC_URI = "git://github.com/JeffyCN/mirrors.git;protocol=https;nobranch=1;branch=mpp-dev;"
 
 inherit pkgconfig cmake

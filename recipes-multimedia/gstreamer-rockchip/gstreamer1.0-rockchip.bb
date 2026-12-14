@@ -14,7 +14,7 @@ DEPENDS:append = " gstreamer1.0-plugins-base"
 
 inherit local-git
 
-SRCREV = "dcbcd6454ef892e385b3a782600369eb6c0719db"
+SRCREV = "f8fe4e36d9979390c2ee25e8395d1e4556ed3d18"
 SRC_URI = "git://github.com/JeffyCN/mirrors.git;protocol=https;branch=gstreamer-rockchip;"
 
 PATCHPATH = "${THISDIR}/files"
