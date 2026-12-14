@@ -8,7 +8,7 @@ IMAGE_FSTYPES:remove = "iso live"
 export RK_ROOTFS_TYPE ?= "ext4"
 export RK_ROOTFS_EXTRAOPTS ?= "-F -i 8192 -b 4096"
 
-IMAGE_FSTYPES:append = " ${RK_ROOTFS_TYPE} wic"
+IMAGE_FSTYPES += "${RK_ROOTFS_TYPE} wic"
 
 # Enable Rockchip style kernel images
 ROCKCHIP_KERNEL_IMAGES = "1"
@@ -57,7 +57,7 @@ do_fixup_wks[depends] += " \
 	virtual/bootloader:do_deploy \
 "
 do_fixup_wks() {
-	[ -f "${WKS_FULL_PATH}" ] || return
+	[ -f "${WKS_FULL_PATH}" ] || return 0
 
 	IMAGES=$(grep -o "[^=]*\.img" "${WKS_FULL_PATH}")
 
@@ -74,7 +74,7 @@ IMAGE_POSTPROCESS_COMMAND:append = " do_image_wic_ufs;gen_rkparameter;"
 
 do_image_wic_ufs() {
 	IMAGE="${IMGDEPLOYDIR}/${IMAGE_LINK_NAME}.wic"
-	[ -f "${IMAGE}" ] || return
+	[ -f "${IMAGE}" ] || return 0
 
 	echo "Creating wic image for UFS(4K logical sector size)..."
 
